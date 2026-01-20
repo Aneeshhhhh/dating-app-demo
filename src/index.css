@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply antialiased;
+  }
+  
+  body {
+    /* Use raw CSS gradient to avoid Tailwind @apply generating issues for custom color stops */
+    background: radial-gradient(1200px 800px at 20% 10%, rgba(201, 77, 106, 0.10), transparent 55%),
+      linear-gradient(135deg, #0f0508 0%, #1a0a0f 45%, #2d0f1a 100%);
+    @apply min-h-screen overflow-x-hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  }
+}
+
+@layer utilities {
+  .card-glass {
+    background: rgba(58, 37, 63, 0.4);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .button-subtle {
+    transition: transform 0.45s ease-in-out, background-color 0.45s ease-in-out, border-color 0.45s ease-in-out, box-shadow 0.45s ease-in-out;
+  }
+
+  .button-subtle:hover {
+    transform: scale(1.01);
+  }
+  
+  .button-subtle:active {
+    transform: scale(0.99);
+  }
+  
+  .button-accent {
+    background: rgba(201, 77, 106, 0.2);
+    border: 1px solid rgba(201, 77, 106, 0.3);
+    transition: transform 0.45s ease-in-out, background-color 0.45s ease-in-out, border-color 0.45s ease-in-out, box-shadow 0.45s ease-in-out;
+  }
+
+  .button-accent:hover {
+    background: rgba(201, 77, 106, 0.24);
+    border-color: rgba(201, 77, 106, 0.34);
+  }
+  
+  .button-accent:active {
+    background: rgba(201, 77, 106, 0.3);
+    /* gentle inner glow only on active/primary */
+    box-shadow: inset 0 0 0 1px rgba(201, 77, 106, 0.25), 0 0 10px rgba(201, 77, 106, 0.12);
+  }
+  
+  .selected-accent {
+    /* faint dark-pink gradient; no loud glow */
+    background: linear-gradient(135deg, rgba(168, 61, 86, 0.18), rgba(201, 77, 106, 0.10));
+    border: 1px solid rgba(201, 77, 106, 0.28);
+    box-shadow: inset 0 0 0 1px rgba(201, 77, 106, 0.10);
+    transform: scale(1.02);
+  }
+
+  .pill-muted {
+    background: rgba(58, 37, 63, 0.30);
+    border: 1px solid rgba(58, 37, 63, 0.18);
+  }
+}
+
